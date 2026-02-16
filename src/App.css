@@ -1,0 +1,579 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Reenie+Beanie&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #02000f;
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* 🔥 SCROLLBAR FIX */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a855f7, #6366f1);
+  border-radius: 10px;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  /* 👈 Background-ah remove pannu */
+}
+
+/* 🌀 TOP CENTER HOLE EFFECT */
+.top-hole {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: 1;
+}
+
+.hero-inner {
+  width: 90%;
+  max-width: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+/* --- LEFT CONTENT: PREMIUM UPGRADE --- */
+.hero-left {
+  flex: 1;
+}
+
+/* 💎 THE JEWEL BADGE */
+.hero-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  /* Border thickness space */
+  border-radius: 100px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(99, 102, 241, 0.4));
+  overflow: hidden;
+  margin-bottom: 30px;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+/* 🌀 ROTATING LIGHT (The "Magic" Stroke) */
+.hero-badge::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent,
+      transparent,
+      transparent,
+      #a855f7);
+  animation: rotateGlow 4s linear infinite;
+}
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 🧪 GLASS INNER LAYER */
+.hero-badge .badge-inner {
+  position: relative;
+  background: #02000f;
+  /* Match body color */
+  padding: 8px 24px;
+  border-radius: 100px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.hero-badge span {
+  padding: 10px;
+
+  font-size: 11px;
+  color: #fff;
+  /* White text looks cleaner on glowing border */
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 800;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Sparkle icon style */
+.badge-star {
+  color: #a855f7;
+  font-size: 14px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.hero-title {
+  font-size: clamp(45px, 6vw, 85px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -4px;
+}
+
+.hero-title span {
+  background: linear-gradient(90deg, #fff, #a855f7, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle-cursive {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 38px;
+  color: #94a3b8;
+  margin-top: 15px;
+  opacity: 0.9;
+}
+
+/* 💎 THE LUXURY SHIMMER BUTTON */
+.luxury-btn {
+  margin-top: 40px;
+  padding: 16px 45px;
+  background: rgba(255, 255, 255, 0.05);
+  /* Glass base */
+  color: white;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  /* Purple accent border */
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+  font-family: 'Outfit', sans-serif;
+  /* Neenga 'Plus Jakarta Sans' kooda vekkalam */
+  font-weight: 800;
+  /* Romba bold-ah vecha dhaan premium-ah irukkum */
+  font-size: 14px;
+}
+
+/* 💡 SHIMMER EFFECT (Andha minukkura light effect) */
+.luxury-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transition: all 0.6s ease;
+}
+
+/* ✨ HOVER EFFECTS */
+.luxury-btn:hover {
+
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.6);
+  border-color: #fff;
+  transform: translateY(-5px) scale(1.02);
+}
+
+.luxury-btn:hover::before {
+  left: 100%;
+  /* Shimmer slides across on hover */
+}
+
+.luxury-btn:active {
+  transform: translateY(-2px);
+}
+
+/* --- RIGHT ORBIT: ICON VISIBILITY & HOVER --- */
+.hero-right {
+  flex: 1.2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.orbit-grid-luxury {
+  position: relative;
+  width: 580px;
+  height: 580px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-line {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.073);
+}
+
+.line-outer {
+  width: 100%;
+  height: 100%;
+}
+
+.line-inner {
+  width: 72%;
+  height: 72%;
+}
+
+.orbit-item {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 15px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  z-index: 20;
+}
+
+/* ⚪ LITE VISIBLE ICONS & HOVER */
+.orbit-item img {
+  width: 100%;
+  opacity: 0.6;
+  /* Lite visible by default */
+  filter: brightness(0) invert(1);
+  /* Forces them to white for better visibility */
+  transition: 0.3s ease;
+
+}
+
+.orbit-item:hover {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: #a855f7;
+  transform: scale(1.2) !important;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.orbit-item:hover img {
+  opacity: 1;
+  /* Full visibility on hover */
+  transform: scale(1.1);
+}
+
+.lohi {
+  width: 120px;
+  height: 120px;
+  z-index: 50;
+  background: rgba(24, 24, 38, 0.9);
+  border: 2px solid #56e3fc73;
+  border-radius: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 50px rgba(22, 220, 255, 0.475);
+}
+
+.react-center-glow {
+
+  filter: brightness(0)
+    /* Step 2: Karuppa irukkuratha apdiye invert panni vellaiya mathum */
+    invert(0.6)
+    /* Step 3: Konjam glow kudutha innum luxury-ah irukkum */
+    drop-shadow(0 0 5px rgba(171, 171, 171, 0.5));
+
+
+
+}
+
+/* Rotation Fixes */
+.outer-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: rotateClockwise 50s linear infinite;
+}
+
+.inner-wrapper {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  animation: rotateCounterClockwise 35s linear infinite;
+}
+
+@keyframes rotateClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateCounterClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.outer-wrapper .orbit-item {
+  animation: keepUpright 50s linear infinite;
+}
+
+.inner-wrapper .orbit-item {
+  animation: keepUpright 35s linear infinite reverse;
+}
+
+@keyframes keepUpright {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.code-large {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 150px;
+  font-weight: 900;
+  letter-spacing: 40px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.09), transparent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+
+/* Title size fix */
+.hero-title {
+  font-size: clamp(35px, 4vw, 65px);
+  /* Size koraichuten */
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+/* Icons-ah orbit mela vekka indha positioning venum */
+.pos-html {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pos-css {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+.pos-node {
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pos-git {
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+}
+
+.pos-js {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pos-ts {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+
+/* Icons visibility fix */
+.orbit-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1 !important;
+  /* Force full visibility */
+  filter: brightness(1.5) contrast(1.2);
+  /* Path thappa irundha kooda box theriyum */
+}
+
+/* Background glass effect adjust */
+.orbit-item {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+/* --- 📱 THE ULTIMATE RESPONSIVE ENGINE --- */
+
+@media (max-width: 1024px) {
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    padding: 120px 20px 60px 20px;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    /* Stack vertically */
+    justify-content: center;
+    text-align: center;
+    gap: 60px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    order: 2;
+    /* Text comes after visual */
+  }
+
+  .hero-right {
+    order: 1;
+    /* Visual (Orbit) on top */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .orbit-grid-luxury {
+    width: 400px;
+    /* Tablet size scale */
+    height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+
+  /* Title & Subtitle Scale */
+  .hero-title {
+    font-size: 2.5rem !important;
+    /* Mobile-la title sirusu aagum */
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .hero-subtitle-cursive {
+    font-size: 24px;
+    margin-top: 10px;
+  }
+
+  /* 💎 Mobile Orbit - Romba Mukkiyam */
+  .orbit-grid-luxury {
+    width: 300px;
+    /* Perfect for mobile screens */
+    height: 300px;
+  }
+
+  /* Icons scale down for mobile */
+  .orbit-item {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  /* Center Icon (Lohi) */
+  .lohi {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* Luxury Button Mobile */
+  .luxury-btn {
+    padding: 14px 35px;
+    font-size: 13px;
+    width: 80%;
+    /* Mobile-la button konjam wide-ah irundha premium-ah irukkum */
+    max-width: 250px;
+  }
+
+  /* Background 'CODE' text fix */
+  .code-large {
+    font-size: 60px;
+    letter-spacing: 15px;
+    bottom: 20px;
+    opacity: 0.1;
+    /* Mobile-la romba distract panna koodathu */
+  }
+
+  /* Badge mobile polish */
+  .hero-badge .badge-inner {
+    padding: 6px 18px;
+  }
+}
+
+/* Landscape Mode Fix (For rotating phones) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    height: auto;
+    padding: 100px 20px;
+  }
+
+  .orbit-grid-luxury {
+    display: none;
+  }
+
+  /* Landscape-la orbit-ah hide panradhu better */
+}
+
+

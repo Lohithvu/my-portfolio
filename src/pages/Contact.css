@@ -1,0 +1,384 @@
+.contact-3d-mega-wrapper {
+  padding: 100px 20px;
+  background: #000;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  perspective: 2000px;
+}
+
+.content-container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.main-3d-title {
+  font-size: clamp(40px, 7vw, 80px);
+  color: #fff;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #a855f7, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-main-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Sidebar Tiles */
+.contact-tile-3d {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.tile-icon {
+  font-size: 28px;
+}
+
+.tile-info span {
+  font-size: 10px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tile-info p {
+  font-size: 15px;
+  color: #fff;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Terminal Card */
+.contact-terminal-3d {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 40px;
+  transform-style: preserve-3d;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.red {
+  background: #ff5f56;
+}
+
+.yellow {
+  background: #ffbd2e;
+}
+
+.green {
+  background: #27c93f;
+}
+
+
+/* ⚡ FLOATING INPUTS */
+.input-group-3d {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.input-group-3d input, .input-group-3d textarea {
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.input-group-3d label {
+  position: absolute;
+  left: 0; top: 12px;
+  color: rgba(255,255,255,0.4);
+  pointer-events: none;
+  transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.input-group-3d input:focus ~ label,
+.input-group-3d input:not(:placeholder-shown) ~ label,
+.input-group-3d textarea:focus ~ label,
+.input-group-3d textarea:not(:placeholder-shown) ~ label {
+  top: -20px;
+  font-size: 11px;
+  color: #a855f7;
+  font-weight: 800;
+}
+
+.input-line {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%; height: 2px;
+  background: #a855f7;
+  transition: 0.6s ease;
+}
+
+.input-group-3d input:focus ~ .input-line, .input-group-3d textarea:focus ~ .input-line {
+  width: 100%;
+  box-shadow: 0 0 15px #a855f7;
+}
+
+/* 🚀 Hyper-Luxury Button */
+.luxury-glow-button {
+  position: relative;
+  width: 100%;
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: 0.4s;
+}
+
+.btn-text {
+  position: relative;
+  z-index: 2;
+  color: #000;
+}
+
+.luxury-glow-button:hover {
+  background: #a855f7;
+}
+
+.luxury-glow-button:hover .btn-text {
+  color: #fff;
+}
+
+/* 📱 Mobile Adjustments */
+@media (max-width: 900px) {
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-terminal-3d {
+    transform: none !important;
+    padding: 25px;
+  }
+}
+
+.luxury-liquid-button {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  /* Transparent background with subtle glass blur */
+  background: rgba(255, 255, 255, 0.02); 
+  backdrop-filter: blur(10px);
+  /* Purple Border */
+  border: 2px solid #a855f7; 
+  border-radius: 14px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+}
+
+.btn-content {
+  position: relative;
+  z-index: 5;
+  color: #fff; /* White text on dark background */
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.4s ease;
+}
+
+/* 🌊 Liquid Fill Effect on Hover */
+.liquid-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: #a855f7; /* Solid Purple Fill */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+  z-index: 1;
+}
+
+/* 🔥 Hover States */
+.luxury-liquid-button:hover {
+  /* Glowing border effect */
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+  border-color: #c084fc; /* Lighter purple on hover */
+}
+
+.luxury-liquid-button:hover .liquid-glow {
+  width: 150%;
+  height: 500px;
+}
+
+.luxury-liquid-button:hover .btn-content {
+  color: #fff;
+  letter-spacing: 4px;
+  transform: scale(1.05);
+}
+
+/* Active/Click State */
+.luxury-liquid-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+/* Un old CSS kooda idhai yum add pannu */
+
+.contact-3d-mega-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: transparent; /* Particle bg remove pannunathala transparent venum */
+  z-index: 1;
+}
+
+.contact-bg-earth {
+  position: fixed; /* Screen-oda fix aayidum */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Content-ku pinnadi */
+  pointer-events: none; /* Mouse interactions Earth-ah thadukaadhu */
+}
+
+.contact-terminal-3d {
+  /* ... un old styles ... */
+  background: rgba(10, 10, 20, 0.4); /* Translucency konjam koraicha Earth nalla theriyum */
+  backdrop-filter: blur(15px); /* Form mela nalla glass effect varum */
+}
+
+/* Mobile-la Earth-ah sirusu panna indha logic important */
+@media (max-width: 900px) {
+  .contact-bg-earth {
+    opacity: 0.6; /* Mobile-la content read panna easy-ah iruka */
+  }
+}
+.msg{
+  margin-left:500px;
+  text-align:center;
+  color: grey;
+
+
+}
+
+/* 📱 PRO MOBILE RESPONSIVENESS - Copy and Replace from here */
+
+@media (max-width: 900px) {
+  .contact-3d-mega-wrapper {
+    padding: 100px 15px; /* Padding konjam koraichurukaen */
+    align-items: flex-start; /* Mobile-la top-la irundhu start aagum */
+  }
+
+  .main-3d-title {
+    font-size: 40px; /* Title size mobile-ku yethapadi */
+    margin-bottom: 40px;
+  }
+
+  .contact-main-grid {
+    grid-template-columns: 1fr; /* Single column layout */
+    gap: 30px;
+  }
+
+  /* Sidebar Tiles Mobile */
+  .sidebar-tiles {
+    order: 1; /* Form-ku keela tiles pogum */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .contact-tile-3d {
+    padding: 15px;
+    margin-bottom: 0;
+  }
+
+  /* Terminal Card Mobile */
+  .contact-terminal-3d {
+    order: 1; /* Form thaan first varum */
+    transform: none !important; /* Tilt-ah disable pannurathu safe for mobile */
+    padding: 25px 20px;
+    border-radius: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* "Messages" label alignment fix */
+  .msg {
+    margin-left: auto; /* Left margin-ah flexible aakirukaen */
+    font-size: 12px;
+  }
+
+  .terminal-controls {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  /* Input fields touch area */
+  .input-group-3d input, 
+  .input-group-3d textarea {
+    font-size: 14px;
+  }
+
+  /* Earth Background Mobile */
+  .contact-bg-earth {
+    opacity: 0.4; /* Mobile-la content read panna easy-ah koraichurukaen */
+    transform: scale(1.2); /* Earth-ah konjam zoom panna nalla irukum */
+  }
+
+  /* Button polish */
+  .luxury-liquid-button {
+    padding: 16px;
+  }
+}
+
+/* Extra Small screens (Phones) */
+@media (max-width: 480px) {
+  .main-3d-title {
+    font-size: 32px;
+  }
+  
+  .contact-terminal-3d {
+    padding: 20px 15px;
+  }
+  
+  .msg {
+    display: none; /* Romba chinna screen-la label theva illa */
+  }
+}

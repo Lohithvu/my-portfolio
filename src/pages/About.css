@@ -1,0 +1,215 @@
+/* 1. Global fix for horizontal scrollbar issues */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden; /* Side scroll-ah mairu maari thookidhum */
+}
+
+/* 2. Earth background fix without causing scrollbars */
+canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100% !important; /* 100vw-ku bathila 100% use pannu, scrollbar varadhu */
+  height: 100% !important;
+  z-index: -1 !important;
+  pointer-events: none;
+}
+
+/* 3. About section updates */
+.about-section {
+  padding: 100px 20px;
+  background: transparent !important;
+  position: relative;
+  overflow: hidden; /* Section level scroll-ah thadukkum */
+  z-index: 1;
+}
+
+/* ... baki un existing luxury CSS ellam apdiye irukatum ... */
+
+/* ... baki un existing luxury CSS ellam apdiye vechuko ... */
+
+/* 🎞️ Luxury Effects */
+.bg-noise {
+  position: absolute; inset: 0;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.03; pointer-events: none; z-index: 1;
+}
+
+.ambient-glow-1 {
+  position: absolute; top: -10%; right: -5%;
+  width: 40vw; height: 40vw;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+  filter: blur(80px);
+}
+
+/* 📸 Image Styling */
+.about-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.glass-frame {
+  position: relative;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.about-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 32px;
+  filter: grayscale(100%) brightness(0.8);
+  transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-image-wrapper:hover .about-img {
+  filter: grayscale(0%) brightness(1);
+}
+
+.experience-badge {
+  position: absolute;
+  bottom: -30px; left: -20px;
+  background: rgba(12, 12, 15, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 24px;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  z-index: 2;
+}
+
+.exp-num { font-size: 38px; font-weight: 800; color: #fff; line-height: 1; display: block; }
+.exp-text { font-size: 10px; color: #a855f7; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; }
+
+/* ✍️ Content Styling */
+.about-wrapper {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 100px; align-items: center; max-width: 1200px; margin: 0 auto;
+}
+
+.tagline {
+  color: #a855f7; font-size: 10px; font-weight: 800;
+  letter-spacing: 5px; display: flex; align-items: center; gap: 15px; margin-bottom: 30px;
+}
+
+.tagline .line { width: 30px; height: 1px; background: #a855f7; }
+
+.display-text {
+  font-size: clamp(48px, 6vw, 85px);
+  line-height: 0.95; font-weight: 900; color: #fff;
+  letter-spacing: -4px; margin-bottom: 40px;
+}
+
+.thin-text { font-weight: 200; font-style: italic; opacity: 0.8; }
+
+.gradient-text {
+  background: linear-gradient(to right, #fff, #a855f7);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.about-p {
+  font-size: 19px; color: #999; line-height: 1.6; max-width: 520px; margin-bottom: 20px;
+}
+
+.about-stats {
+  display: flex; gap: 60px; margin-top: 60px;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.stat-label { font-size: 9px; color: #666; letter-spacing: 3px; font-weight: 700; margin-bottom: 10px; display: block; }
+.stat-item h4 { font-size: 28px; color: #fff; }
+.plus-sign { font-size: 14px; color: #444; font-weight: 400; margin-left: 5px; }
+
+/* 📱 MOBILE OPTIMIZATION */
+@media (max-width: 900px) {
+  .about-section { padding: 100px 24px; }
+  .about-wrapper { grid-template-columns: 1fr; gap: 80px; }
+  .display-text { font-size: 52px; letter-spacing: -2px; }
+  .about-image-wrapper { max-width: 320px; }
+  .experience-badge { bottom: -20px; left: 50%; transform: translateX(-50%); padding: 15px 30px; }
+  .about-stats { gap: 40px; flex-direction: column; }
+}
+
+/* Change only these parts in your existing About.css */
+
+.display-text {
+  font-size: clamp(40px, 5.5vw, 72px); /* Size reduced slightly for professional look */
+  line-height: 1.1;
+  font-weight: 800; /* Solid bold instead of 900 */
+  color: #ffffff;
+  letter-spacing: -2px; /* Less tight for readability */
+  margin-bottom: 35px;
+}
+
+/* Luxury highlights instead of heavy gradients */
+.highlight-text {
+  color: #a855f7; /* Solid color is more professional than moving gradients */
+  position: relative;
+}
+
+.about-p {
+  font-size: 17px; /* Professional standard size */
+  color: #a1a1aa; /* Muted gray for better focus */
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 15px;
+  font-weight: 400; /* Clean normal weight */
+}
+
+.about-p strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #a855f7; /* Accent color for labels */
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.stat-item h4 {
+  font-size: 32px; /* Cleaner stat size */
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Keep your Image Styling, Noise, and Mobile Optimization as they are, 
+   they already look very high-end! */
+
+   /* Add this for a smooth floating effect on the badge */
+.experience-badge {
+  /* ... existing styles ... */
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Luxury highlighting line animation */
+.highlight-text::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #a855f7;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 1.2s;
+}
+
+.about-wrapper.visible .highlight-text::after {
+  width: 100%;
+}

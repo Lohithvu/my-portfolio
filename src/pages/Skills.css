@@ -1,0 +1,125 @@
+/* --- 🛠️ Layout Fixes --- */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.skills-3d-section {
+  padding: 120px 20px;
+  background: transparent !important;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* 🌍 Earth Fix */
+canvas {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: -1 !important;
+  pointer-events: none;
+}
+
+.skills-3d-header {
+  text-align: center;
+  margin-bottom: 70px;
+  position: relative;
+  z-index: 10;
+}
+
+.pro-badge {
+  color: #a855f7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.title-3d {
+  font-size: clamp(40px, 6vw, 75px);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(168, 85, 247, 0.7);
+}
+
+/* 🧊 Modern Bento Grid (4 Columns) */
+.grid-3d {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.card-3d-container {
+  height: 220px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.card-3d-base {
+  position: relative;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-3d-container:hover .card-3d-base {
+  background: rgba(168, 85, 247, 0.1);
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card-3d-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+  transform: translateZ(30px);
+}
+
+.card-3d-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #a855f7;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.card-3d-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  transform: translateZ(20px);
+}
+
+/* 📱 MOBILE FIXES */
+@media (max-width: 1024px) {
+  .grid-3d { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .grid-3d { grid-template-columns: 1fr; }
+  .card-3d-container { height: 180px; }
+  .title-3d { font-size: 45px; }
+}
